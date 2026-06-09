@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>String Case Converter — Free Code Case Changer</title>
+<meta name="description" content="Free online string case converter. Instantly convert text to camelCase, PascalCase, snake_case, SCREAMING_SNAKE, kebab-case, dot.case, Title Case, sentence case. Detect input format, bulk mode, char/word/line counter.">
+<meta property="og:title" content="String Case Converter — Free Code Case Changer">
+<meta property="og:description" content="Free online string case converter for developers. Convert between camelCase, PascalCase, snake_case, SCREAMING_SNAKE, kebab-case, dot.case, Title Case, sentence case with one click.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://string-case.pages.dev/">
+<meta property="og:image" content="https://string-case.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://string-case.pages.dev/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"String Case Converter","url":"https://string-case.pages.dev/","description":"Free online string case converter for developers. Convert between camelCase, PascalCase, snake_case, SCREAMING_SNAKE, kebab-case, dot.case, Title Case, and sentence case.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--muted:#8b949e;--accent:#58a6ff;--accent-hover:#79c0ff;--green:#3fb950;--radius:8px}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100vh}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:1.8rem;text-align:center;margin-bottom:4px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:24px;font-size:.95rem}
+textarea{width:100%;min-height:120px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);font-family:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:14px;padding:12px;resize:vertical;outline:none;transition:border .2s}
+textarea:focus{border-color:var(--accent)}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0 20px;font-size:.85rem;color:var(--muted)}
+.stats span{background:var(--surface);padding:4px 10px;border-radius:var(--radius);border:1px solid var(--border)}
+.detect-badge{display:inline-block;background:#1f2937;color:var(--accent);padding:3px 10px;border-radius:var(--radius);font-size:.82rem;font-weight:600;margin-bottom:14px}
+.detect-badge::before{content:'Input format: '}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.results{grid-template-columns:1fr}}
+.result-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;position:relative;transition:border .2s}
+.result-card:hover{border-color:var(--accent)}
+.result-card label{display:block;font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+.result-card .output{font-family:'SF Mono',SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:13px;word-break:break-all;min-height:20px;color:var(--text);white-space:pre-wrap;max-height:100px;overflow-y:auto}
+.copy-btn{position:absolute;top:8px;right:8px;background:var(--bg);border:1px solid var(--border);color:var(--muted);border-radius:4px;padding:2px 8px;font-size:.72rem;cursor:pointer;transition:all .2s;font-family:inherit}
+.copy-btn:hover{color:var(--accent);border-color:var(--accent)}
+.copy-btn.copied{color:var(--green);border-color:var(--green)}
+.section{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--border)}
+.section h2{font-size:1.3rem;margin-bottom:12px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.features{grid-template-columns:1fr}}
+.feature{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.feature h3{font-size:1rem;color:var(--accent);margin-bottom:6px}
+.feature p{font-size:.88rem;color:var(--muted)}
+.faq-item{margin-bottom:16px}
+.faq-item h3{font-size:.95rem;color:var(--accent);margin-bottom:4px}
+.faq-item p{font-size:.88rem;color:var(--muted)}
+.email-widget{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center;margin-top:32px}
+.email-widget p{color:var(--muted);margin-bottom:10px;font-size:.9rem}
+.email-widget a{color:var(--accent);font-weight:600}
+.cross-links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:32px}
+.cross-links a{background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:var(--radius);font-size:.88rem}
+footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:48px;padding-bottom:24px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>String Case Converter</h1>
+<p class="subtitle">Free online tool — convert code strings between any naming convention instantly</p>
+
+<textarea id="input" placeholder="Paste or type any string here — e.g. myVariableName, my-variable-name, MY_CONSTANT…" spellcheck="false"></textarea>
+<div class="stats">
+<span id="charCount">0 chars</span>
+<span id="wordCount">0 words</span>
+<span id="lineCount">0 lines</span>
+<span id="reverseBtn" style="cursor:pointer;color:var(--accent)">↩ Reverse</span>
+</div>
+<div id="detected" class="detect-badge" style="display:none"></div>
+
+<div class="results" id="results">
+<div class="result-card"><label>camelCase</label><div class="output" id="camelCase"></div><button class="copy-btn" data-target="camelCase">Copy</button></div>
+<div class="result-card"><label>PascalCase</label><div class="output" id="PascalCase"></div><button class="copy-btn" data-target="PascalCase">Copy</button></div>
+<div class="result-card"><label>snake_case</label><div class="output" id="snake_case"></div><button class="copy-btn" data-target="snake_case">Copy</button></div>
+<div class="result-card"><label>SCREAMING_SNAKE</label><div class="output" id="SCREAMING_SNAKE"></div><button class="copy-btn" data-target="SCREAMING_SNAKE">Copy</button></div>
+<div class="result-card"><label>kebab-case</label><div class="output" id="kebab-case"></div><button class="copy-btn" data-target="kebab-case">Copy</button></div>
+<div class="result-card"><label>dot.case</label><div class="output" id="dot_case"></div><button class="copy-btn" data-target="dot_case">Copy</button></div>
+<div class="result-card"><label>Title Case</label><div class="output" id="TitleCase"></div><button class="copy-btn" data-target="TitleCase">Copy</button></div>
+<div class="result-card"><label>sentence case</label><div class="output" id="sentence_case"></div><button class="copy-btn" data-target="sentence_case">Copy</button></div>
+</div>
+
+<div class="section">
+<h2>Features</h2>
+<div class="features">
+<div class="feature"><h3>🎯 Smart Detection</h3><p>Automatically detects the input format — paste camelCase, snake_case, kebab-case, or any convention and it's recognized instantly.</p></div>
+<div class="feature"><h3>⚡ Bulk Mode</h3><p>Convert multiple strings at once — one per line. Each line is independently detected and converted for batch workflows.</p></div>
+<div class="feature"><h3>📊 Stats & Reverse</h3><p>Live character, word, and line counting. Reverse any string with one click — useful for debugging or data transformation.</p></div>
+<div class="feature"><h3>📋 One-Click Copy</h3><p>Every format has its own copy button. No selection needed — click and paste directly into your editor or terminal.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>FAQ</h2>
+<div class="faq-item"><h3>What's the difference between camelCase and PascalCase?</h3><p>camelCase starts with a lowercase letter (<code>myVariable</code>), while PascalCase capitalizes every word including the first (<code>MyVariable</code>). JavaScript uses camelCase for variables and PascalCase for classes/components.</p></div>
+<div class="faq-item"><h3>How does bulk mode work?</h3><p>Enter multiple strings, one per line. Each line is independently detected and converted, so you can mix formats in the same input — great for renaming a list of variables or constants.</p></div>
+<div class="faq-item"><h3>Is my data sent to any server?</h3><p>No. All conversion runs entirely in your browser. Nothing is sent to any server, logged, or stored. Works offline too.</p></div>
+</div>
+
+<div class="email-widget">
+<p>Have a feature request or found a bug?</p>
+<a href="mailto:feedback@string-case.pages.dev">📧 feedback@string-case.pages.dev</a>
+</div>
+
+<div class="cross-links">
+<a href="https://json-formatter.pages.dev/">JSON Formatter</a>
+<a href="https://regex-tester.pages.dev/">Regex Tester</a>
+<a href="https://base64-tool.pages.dev/">Base64 Tool</a>
+</div>
+
+<footer>String Case Converter — 100% free, no tracking, works offline.</footer>
+</div>
+
+<script>
+const input = document.getElementById('input');
+const MINOR_WORDS = new Set(['a','an','the','and','but','or','for','nor','in','on','at','to','by','of','is','it','as']);
+
+function tokenize(s) {
+  s = s.trim();
+  if (!s) return [];
+  // snake / screaming snake
+  if (/^[A-Z0-9_]+$/.test(s) && s.includes('_')) return s.split('_').filter(Boolean).map(w => w.toLowerCase());
+  if (s.includes('_')) return s.split('_').filter(Boolean).map(w => w.toLowerCase());
+  // kebab
+  if (s.includes('-')) return s.split('-').filter(Boolean).map(w => w.toLowerCase());
+  // dot
+  if (s.includes('.') && /^[a-zA-Z]/.test(s)) {
+    const parts = s.split('.').filter(Boolean);
+    if (parts.length > 1) return parts.map(w => w.toLowerCase());
+  }
+  // camelCase / PascalCase
+  if (/[a-z]/.test(s) && /[A-Z]/.test(s) || /^[A-Z]/.test(s) && /[A-Z][a-z]/.test(s)) {
+    return s.replace(/([a-z])([A-Z])/g, '$1 $2')
+            .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+            .split(/\s+/).filter(Boolean).map(w => w.toLowerCase());
+  }
+  // sentence / title / space-separated
+  return s.split(/\s+/).filter(Boolean).map(w => w.toLowerCase().replace(/[^a-z0-9]/g, '')).filter(Boolean);
+}
+
+function toCamel(words) { return words.map((w,i) => i ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(''); }
+function toPascal(words) { return words.map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(''); }
+function toSnake(words) { return words.join('_'); }
+function toScreaming(words) { return words.map(w => w.toUpperCase()).join('_'); }
+function toKebab(words) { return words.join('-'); }
+function toDot(words) { return words.join('.'); }
+function toTitle(words) { return words.map((w,i) => {
+  if (i > 0 && MINOR_WORDS.has(w)) return w;
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}).join(' '); }
+function toSentence(words) {
+  if (!words.length) return '';
+  return words[0].charAt(0).toUpperCase() + words[0].slice(1) + words.slice(1).map(w => ' ' + w).join('');
+}
+
+function detectCase(s) {
+  s = s.trim();
+  if (!s) return '';
+  if (/^[A-Z][a-z0-9]*([A-Z][a-z0-9]*)+$/.test(s)) return 'PascalCase';
+  if (/^[a-z][a-z0-9]*([A-Z][a-z0-9]*)+$/.test(s)) return 'camelCase';
+  if (/^[A-Z0-9_]+$/.test(s) && s.includes('_')) return 'SCREAMING_SNAKE';
+  if (/^[a-z][a-z0-9_]*$/.test(s) && s.includes('_')) return 'snake_case';
+  if (/^[a-z][a-z0-9-]*$/.test(s) && s.includes('-')) return 'kebab-case';
+  if (s.includes('.') && /^[a-z]/i.test(s) && !s.includes(' ')) return 'dot.case';
+  if (/^[A-Z]/.test(s) && s.includes(' ') && s.split(' ').every(w => /^[A-Z]/.test(w))) return 'Title Case';
+  if (/^[A-Z]/.test(s) && s.includes(' ')) return 'sentence case';
+  if (/^[a-z]/.test(s) && !/[A-Z_\-]/.test(s)) return 'plain text';
+  return 'auto-detected';
+}
+
+function convert() {
+  const raw = input.value;
+  const lines = raw.split('\n').filter(l => l.trim());
+  const detected = document.getElementById('detected');
+
+  // stats
+  document.getElementById('charCount').textContent = raw.length + ' chars';
+  document.getElementById('wordCount').textContent = (raw.trim() ? raw.trim().split(/\s+/).length : 0) + ' words';
+  document.getElementById('lineCount').textContent = (raw ? raw.split('\n').length : 0) + ' lines';
+
+  if (!raw.trim()) {
+    detected.style.display = 'none';
+    ['camelCase','PascalCase','snake_case','SCREAMING_SNAKE','kebab-case','dot_case','TitleCase','sentence_case'].forEach(id => {
+      document.getElementById(id).textContent = '';
+    });
+    return;
+  }
+
+  // detect first non-empty line
+  const firstLine = lines[0];
+  const fmt = detectCase(firstLine);
+  detected.textContent = fmt;
+  detected.style.display = 'inline-block';
+
+  const allWords = lines.map(l => tokenize(l));
+
+  document.getElementById('camelCase').textContent = allWords.map(toCamel).join('\n');
+  document.getElementById('PascalCase').textContent = allWords.map(toPascal).join('\n');
+  document.getElementById('snake_case').textContent = allWords.map(toSnake).join('\n');
+  document.getElementById('SCREAMING_SNAKE').textContent = allWords.map(toScreaming).join('\n');
+  document.getElementById('kebab-case').textContent = allWords.map(toKebab).join('\n');
+  document.getElementById('dot_case').textContent = allWords.map(toDot).join('\n');
+  document.getElementById('TitleCase').textContent = allWords.map(toTitle).join('\n');
+  document.getElementById('sentence_case').textContent = allWords.map(toSentence).join('\n');
+}
+
+input.addEventListener('input', convert);
+
+document.getElementById('reverseBtn').addEventListener('click', () => {
+  input.value = input.value.split('\n').map(l => l.split('').reverse().join('')).join('\n');
+  convert();
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    navigator.clipboard.writeText(target.textContent).then(() => {
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://string-case.pages.dev/sitemap.xml
